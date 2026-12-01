@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Marapor · estúdio de imagens</title>
+<style>body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="../js/gemas.js"></script>
+<script src="../js/motor.js"></script>
+<script src="../js/joias.js"></script>
+<script>
+  /* gera as imagens das peças com o mesmo motor 3D do site */
+  const M = window.Marapor, { M4 } = M.geo;
+  const motor = M.Motor(document.querySelector('canvas'), { preserve: true });
+  const at = M.Atelie(motor);
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const itens = (parts, m) => parts.map((p) => ({ shape: p.shape, mesh: p.mesh, mat: p.mat, metal: p.metal, model: M4.mul(m, p.local) }));
+  window.foto = (id, w = 1440, h = 960, spin = 0) => {
+    let list, bg;
+    if (id === 'retrato') {
+      list = [{ shape: at.forma('almofada'), mat: M.PEDRAS.verde, model: M4.chain(M4.rx(1.12), M4.ry(0.25), M4.s(2.05)) }]; bg = hex('#0a1c14');
+    } else if (id === 'lapidada') {
+      list = [{ shape: at.forma('oval'), mat: M.PEDRAS.verde, model: M4.chain(M4.rz(-0.35), M4.rx(1.05), M4.s(2.0)) }]; bg = hex('#07100d');
+    } else if (id === 'bruta') {
+      const lap = M.geo.makeLapidation('oval'); const s = motor.shape(lap.at(0));
+      list = [{ shape: s, mat: M.PEDRAS.bruta, model: M4.chain(M4.rz(-0.38), M4.rx(0.22), M4.ry(0.62), M4.s(1.3)) }]; bg = hex('#07100d');
+    } else {
+      const meta = M.PECAS.find((p) => p.id === id); const pc = M.pecaPronta(at, id);
+      list = itens(pc.parts, pc.m); bg = hex(meta.tom);
+    }
+    motor.resize(w, h);
+    motor.render({ items: list, bg, dust: false, spin, bloom: 0.8 });
+    return motor.canvas.toDataURL('image/jpeg', 0.9);
+  };
+</script>
+</body>
+</html>

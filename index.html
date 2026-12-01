@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marapor · Alta joalheria brasileira desde 1901</title>
+<meta name="description" content="Marapor, alta joalheria brasileira nascida em Minas Gerais. Joias autorais com pedras preciosas brasileiras. Empresa fictícia de um projeto acadêmico.">
+<meta name="theme-color" content="#07100d">
+<meta property="og:title" content="Marapor · Alta joalheria brasileira">
+<meta property="og:description" content="Da pedra bruta à joia: conheça a Marapor. Projeto acadêmico.">
+<meta property="og:image" content="img/lapidada.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=erode@300,400,401,500,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Marapor</a>
+  <nav aria-label="Principal" id="menu">
+    <a href="#sobre">A casa</a>
+    <a href="#historia">História</a>
+    <a href="#colecao">Coleção</a>
+    <a href="#atelie">Ateliê</a>
+    <a href="#compromissos">Compromissos</a>
+  </nav>
+  <div class="barra-acoes">
+    <button type="button" class="texto" data-apresentar>Apresentar</button>
+    <button type="button" class="texto" data-abrir="sacola" aria-haspopup="dialog">Sacola <span id="conta">0</span></button>
+    <button type="button" class="texto so-celular" id="abre-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <section id="inicio" class="inicio" aria-label="Abertura">
+    <img class="reserva reserva-inicio" src="img/bruta.jpg" alt="Cristal bruto de turmalina verde">
+    <div class="inicio-pe">
+      <h1 class="chega" style="--i:0">Alta joalheria nascida<br> em Minas Gerais</h1>
+      <div class="chega" style="--i:1">
+        <p>A Marapor transforma pedras preciosas brasileiras em joias autorais desde 1901. Role a página e veja a primeira nascer.</p>
+        <a class="botao" href="#colecao">Ver a coleção</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre" aria-labelledby="t-sobre">
+    <h2 id="t-sobre" class="entra">O que é a Marapor</h2>
+    <dl class="fatos entra">
+      <div><dt>Origem</dt><dd>Interior de Minas Gerais</dd></div>
+      <div><dt>Fundação</dt><dd>8 de janeiro de 1901</dd></div>
+      <div><dt>Ofício</dt><dd>Alta joalheria e artigos de luxo</dd></div>
+    </dl>
+    <div class="sobre-texto">
+      <p class="entra"><img src="img/retrato.jpg" width="640" height="640" alt="Turmalina verde com lapidação almofada"><strong>A Marapor</strong> é uma empresa brasileira de alta joalheria e artigos de luxo, fundada sobre três pilares: identidade, riqueza e natureza.</p>
+      <p class="entra suave">Revelamos ao Brasil e ao mundo a beleza das preciosidades encontradas aqui, em relações guiadas por confiança, respeito e transparência.</p>
+    </div>
+  </section>
+
+  <section id="lapidacao" class="lapidacao" aria-labelledby="t-lap">
+    <div class="lap-palco">
+      <h2 id="t-lap" class="entra">Da terra<br> à luz</h2>
+      <div class="passos">
+        <p class="passo" data-de="0" data-ate="0.34"><strong>Primeiro, a procedência.</strong> Fornecedores e matérias-primas passam por critérios rigorosos de qualidade e sustentabilidade.</p>
+        <p class="passo" data-de="0.34" data-ate="0.72"><strong>Depois, o ofício.</strong> Mãos brasileiras abrem as facetas, uma a uma, com excelência artesanal.</p>
+        <p class="passo" data-de="0.72" data-ate="1.01"><strong>Por fim, o brilho.</strong> A cor que a terra guardou aparece, e a pedra está pronta para virar joia.</p>
+      </div>
+      <div class="medidor">
+        <p><span id="lap-valor">0%</span> lapidada</p>
+        <div class="trilho" role="progressbar" aria-label="Lapidação da pedra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lap-barra"><i></i></div>
+      </div>
+      <img class="reserva reserva-lap" src="img/lapidada.jpg" alt="Turmalina verde lapidada" loading="lazy">
+    </div>
+  </section>
+
+  <section id="pilares" class="pilares" aria-label="Os três pilares">
+    <article id="p-identidade" class="pilar">
+      <img class="reserva" src="img/lapidada.jpg" alt="Turmalina lapidada" loading="lazy">
+      <div class="pilar-texto">
+        <h2 class="entra">Identidade</h2>
+        <p class="entra">Uma marca brasileira: origem assumida, desenho autoral e a capacidade técnica dos profissionais do país.</p>
+      </div>
+    </article>
+    <article id="p-riqueza" class="pilar">
+      <img class="reserva" src="img/mata.jpg" alt="Pulseira com turmalinas e diamantes" loading="lazy">
+      <div class="pilar-texto">
+        <h2 class="entra">Riqueza</h2>
+        <p class="entra">A diversidade das pedras do Brasil, levada ao mercado nacional e internacional em toda a sua cor.</p>
+      </div>
+    </article>
+    <article id="p-natureza" class="pilar">
+      <img class="reserva" src="img/orquidea.jpg" alt="Broche em forma de orquídea" loading="lazy">
+      <div class="pilar-texto">
+        <h2 class="entra">Natureza</h2>
+        <p class="entra">A flora como inspiração e a sustentabilidade como missão: preservar, usar com consciência e valorizar comunidades.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="historia" class="historia" aria-labelledby="t-hist">
+    <h2 id="t-hist" class="entra">Fundada em 1901,<br> no interior de Minas</h2>
+    <p class="abre entra">Os irmãos Maria de Paula Almeida e Antonio Francisco de Almeida criaram a Marapor movidos pela admiração pela riqueza natural do país e pelo propósito de valorizá-la por meio da alta joalheria.</p>
+    <ol class="marcos">
+      <li class="entra">
+        <time datetime="1901-01-08">8 de janeiro<span>1901</span></time>
+        <p>Nasce a Marapor, criando joias com pedras preciosas brasileiras.</p>
+      </li>
+      <li class="entra">
+        <time datetime="1901-03-18">18 de março<span>1901</span></time>
+        <p>A primeira coleção é apresentada, com diamantes, turmalinas brasileiras e composições inspiradas na flora nacional.</p>
+      </li>
+      <li class="entra">
+        <p class="depois">Ao longo da trajetória</p>
+        <p>A marca conquista prestígio no Brasil e leva ao cenário internacional a excelência dos profissionais brasileiros.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="colecao" class="colecao" aria-labelledby="t-col">
+    <div class="col-palco">
+      <header class="col-topo">
+        <h2 id="t-col" class="entra">Coleção Flora</h2>
+        <p class="entra">Joias autorais inspiradas na flora brasileira, em edições limitadas.</p>
+      </header>
+      <ul class="vitrine" id="vitrine">
+        <li class="peca" style="--tom:#14180c">
+          <img src="img/ipe.jpg" width="1440" height="960" alt="Anel de ouro com turmalina amarela oval e diamantes" loading="lazy">
+          <div><h3>Anel Ipê</h3><p>Turmalina amarela oval, ouro e diamantes</p><p class="preco">R$ 14.800</p><button type="button" data-add="ipe">Adicionar à sacola</button></div>
+        </li>
+        <li class="peca" style="--tom:#0a1c14">
+          <img src="img/vitoria.jpg" width="1440" height="960" alt="Colar de ouro com pingente em gota de turmalina verde" loading="lazy">
+          <div><h3>Colar Vitória-Régia</h3><p>Gota de turmalina verde em ouro amarelo</p><p class="preco">R$ 22.400</p><button type="button" data-add="vitoria">Adicionar à sacola</button></div>
+        </li>
+        <li class="peca" style="--tom:#171022">
+          <img src="img/quaresmeira.jpg" width="1440" height="960" alt="Par de brincos de platina com gotas violeta e diamantes" loading="lazy">
+          <div><h3>Brincos Quaresmeira</h3><p>Gotas violeta, platina e diamantes</p><p class="preco">R$ 18.900</p><button type="button" data-add="quaresmeira">Adicionar à sacola</button></div>
+        </li>
+        <li class="peca" style="--tom:#210f16">
+          <img src="img/orquidea.jpg" width="1440" height="960" alt="Broche em forma de flor com pétalas de turmalina rosa e folhas em ouro rosé" loading="lazy">
+          <div><h3>Broche Orquídea</h3><p>Pétalas de turmalina rosa em ouro rosé</p><p class="preco">R$ 36.500</p><button type="button" data-add="orquidea">Adicionar à sacola</button></div>
+        </li>
+        <li class="peca" style="--tom:#081c20">
+          <img src="img/aguape.jpg" width="1440" height="960" alt="Anel de platina com turmalina Paraíba azul em lapidação esmeralda" loading="lazy">
+          <div><h3>Anel Aguapé</h3><p>Turmalina Paraíba, lapidação esmeralda</p><p class="preco">R$ 48.000</p><button type="button" data-add="aguape">Adicionar à sacola</button></div>
+        </li>
+        <li class="peca" style="--tom:#0e1a12">
+          <img src="img/mata.jpg" width="1440" height="960" alt="Pulseira de ouro com turmalinas verdes e diamantes alternados" loading="lazy">
+          <div><h3>Pulseira Mata Atlântica</h3><p>Turmalinas verdes e diamantes alternados</p><p class="preco">R$ 29.700</p><button type="button" data-add="mata">Adicionar à sacola</button></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="atelie" class="atelie" aria-labelledby="t-ate">
+    <div class="palco" id="palco-anel" tabindex="0" role="img" aria-label="Anel em três dimensões. Arraste ou use as setas do teclado para girar.">
+      <img class="reserva" src="img/ipe.jpg" alt="" loading="lazy">
+      <p class="dica" aria-hidden="true">Arraste para girar</p>
+    </div>
+    <form class="monta" id="monta">
+      <h2 id="t-ate" class="entra">Monte o seu anel</h2>
+      <fieldset class="entra">
+        <legend>Pedra <output id="n-pedra">Turmalina verde</output></legend>
+        <div class="gemas">
+          <label style="--cor:#16a866"><input type="radio" name="pedra" value="verde" checked><span class="oculto">Turmalina verde</span></label>
+          <label style="--cor:#d92458"><input type="radio" name="pedra" value="rosa"><span class="oculto">Rubelita</span></label>
+          <label style="--cor:#14c4d4"><input type="radio" name="pedra" value="paraiba"><span class="oculto">Turmalina Paraíba</span></label>
+          <label style="--cor:#e8a916"><input type="radio" name="pedra" value="amarela"><span class="oculto">Turmalina amarela</span></label>
+          <label style="--cor:#8446d6"><input type="radio" name="pedra" value="roxa"><span class="oculto">Turmalina violeta</span></label>
+          <label class="melancia" style="--cor:#d92458;--cor2:#1c9c5a"><input type="radio" name="pedra" value="melancia"><span class="oculto">Turmalina melancia</span></label>
+          <label style="--cor:#e4eef2"><input type="radio" name="pedra" value="diamante"><span class="oculto">Diamante</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="entra">
+        <legend>Lapidação</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="corte" value="oval" checked><span>Oval</span></label>
+          <label><input type="radio" name="corte" value="redonda"><span>Brilhante</span></label>
+          <label><input type="radio" name="corte" value="esmeralda"><span>Esmeralda</span></label>
+          <label><input type="radio" name="corte" value="almofada"><span>Almofada</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="entra">
+        <legend>Metal</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="metal" value="ouro" checked><span>Ouro amarelo</span></label>
+          <label><input type="radio" name="metal" value="rose"><span>Ouro rosé</span></label>
+          <label><input type="radio" name="metal" value="platina"><span>Platina</span></label>
+        </div>
+      </fieldset>
+      <div class="fecha entra">
+        <label class="aro">Aro
+          <select name="aro">
+            <option>12</option><option>13</option><option>14</option><option>15</option><option selected>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option>
+          </select>
+        </label>
+        <output class="total" id="preco-anel" aria-live="polite">R$ 14.800</output>
+        <button type="submit" class="botao">Adicionar à sacola</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="cuidado" class="cuidado" aria-labelledby="t-cui">
+    <img class="reserva" src="img/vitoria.jpg" alt="" loading="lazy">
+    <h2 id="t-cui" class="entra">O cuidado continua<br> depois da compra</h2>
+    <ul>
+      <li class="entra"><h3>Compra personalizada</h3><p>Atendimento dedicado para escolher a pedra, o metal e o desenho.</p></li>
+      <li class="entra"><h3>Pós-venda</h3><p>Acompanhamento contínuo de cada cliente, muito além da entrega.</p></li>
+      <li class="entra"><h3>Manutenção</h3><p>Limpeza, ajustes e revisão para a joia atravessar o tempo.</p></li>
+      <li class="entra"><h3>Moda, arte e cultura</h3><p>Parcerias que ampliam a presença da joalheria brasileira no mercado de luxo.</p></li>
+    </ul>
+  </section>
+
+  <section id="compromissos" class="compromissos" data-opaco aria-labelledby="t-comp">
+    <h2 id="t-comp" class="entra">Princípios em<br> cada decisão</h2>
+    <p class="abre entra">Ética, integridade, responsabilidade, excelência e respeito às pessoas e ao meio ambiente orientam todas as relações da Marapor. É sobre eles que se apoia o nosso Código de Conduta.</p>
+    <dl>
+      <div class="entra"><dt>Ética</dt><dd>Práticas éticas em toda a cadeia produtiva.</dd></div>
+      <div class="entra"><dt>Integridade</dt><dd>Relações com clientes baseadas em confiança e transparência.</dd></div>
+      <div class="entra"><dt>Responsabilidade</dt><dd>Fornecedores escolhidos por qualidade, procedência e sustentabilidade.</dd></div>
+      <div class="entra"><dt>Excelência</dt><dd>Produtos e serviços compatíveis com os mais altos padrões do setor.</dd></div>
+      <div class="entra"><dt>Respeito às pessoas</dt><dd>Valorização dos profissionais nacionais e das comunidades envolvidas.</dd></div>
+      <div class="entra"><dt>Meio ambiente</dt><dd>Preservação ambiental e uso consciente dos recursos naturais.</dd></div>
+    </dl>
+    <figure class="entra">
+      <img src="img/orquidea.jpg" width="1440" height="960" alt="Broche Orquídea, peça inspirada na flora brasileira" loading="lazy">
+      <figcaption>A sustentabilidade é missão: um futuro próspero e equilibrado começa na origem de cada pedra.</figcaption>
+    </figure>
+  </section>
+
+  <section id="legado" class="legado" aria-labelledby="t-leg">
+    <div class="legado-palco">
+      <h2 id="t-leg" class="entra">Um legado para<br> muitas gerações</h2>
+      <p class="entra">Nosso propósito é perpetuar a beleza e a identidade brasileira por meio da alta joalheria, e ser referência internacional.</p>
+    </div>
+  </section>
+
+  <section id="contato" class="contato" aria-labelledby="t-cont">
+    <img class="reserva" src="img/lapidada.jpg" alt="" loading="lazy">
+    <h2 id="t-cont" class="entra">Agende um<br> atendimento</h2>
+    <p class="entra">Conte qual pedra chamou a sua atenção. Recebemos você com hora marcada.</p>
+    <button type="button" class="botao entra" data-abrir="atendimento" aria-haspopup="dialog">Pedir atendimento</button>
+  </section>
+</main>
+
+<footer class="rodape" data-opaco>
+  <div class="colunas">
+    <div><h2>Loja</h2><a href="#colecao">Coleção Flora</a><a href="#atelie">Monte o seu anel</a><button type="button" class="texto" data-abrir="sacola">Sacola</button></div>
+    <div><h2>A Marapor</h2><a href="#sobre">A casa</a><a href="#historia">História</a><a href="#compromissos">Compromissos</a></div>
+    <div><h2>Atendimento</h2><p>Segunda a sexta, 10h às 18h</p><p>Minas Gerais, Brasil</p></div>
+    <div><h2>Exposição</h2><button type="button" class="texto" data-apresentar>Modo apresentação</button><a href="#inicio">Voltar ao início</a></div>
+  </div>
+  <svg class="nome" viewBox="0 0 1000 230" role="img" aria-label="Marapor"><text x="0" y="188" textLength="1000" lengthAdjust="spacingAndGlyphs">Marapor</text></svg>
+  <p class="legal">Marapor é uma empresa fictícia criada para um trabalho acadêmico. Peças, preços e serviços são ilustrativos e nada está à venda. As imagens são renderizações 3D feitas para este projeto.</p>
+</footer>
+
+<dialog id="sacola" class="gaveta" aria-labelledby="t-sacola">
+  <div class="dlg-topo"><h2 id="t-sacola">Sua sacola</h2><button type="button" class="texto" data-fechar>Fechar</button></div>
+  <p id="vazia">A sacola está vazia. Escolha uma peça da Coleção Flora ou monte o seu anel.</p>
+  <ul id="itens"></ul>
+  <div class="dlg-pe" id="pe-sacola" hidden>
+    <p class="soma"><span>Total</span><strong id="soma">R$ 0</strong></p>
+    <button type="button" class="botao" id="finalizar">Finalizar compra</button>
+    <p id="aviso" role="status"></p>
+  </div>
+</dialog>
+
+<dialog id="atendimento" class="janela" aria-labelledby="t-atd">
+  <div class="dlg-topo"><h2 id="t-atd">Atendimento</h2><button type="button" class="texto" data-fechar>Fechar</button></div>
+  <p>Esta é uma demonstração: a Marapor é uma empresa fictícia, por isso nenhum agendamento é enviado e nenhum dado é coletado.</p>
+  <p>Na proposta da marca, o atendimento é personalizado e acompanha o cliente do primeiro contato à manutenção da joia.</p>
+</dialog>
+
+<p class="aviso-flutua" id="flutua" role="status"></p>
+<button type="button" class="parar" id="parar" hidden>Parar apresentação</button>
+
+<script src="js/gemas.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/joias.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
