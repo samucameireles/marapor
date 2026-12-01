@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marapor · Alta joalheria brasileira desde 1901</title>
 <meta name="description" content="Marapor, alta joalheria brasileira nascida em Minas Gerais. Joias autorais com pedras preciosas brasileiras. Empresa fictícia de um projeto acadêmico.">
 <meta name="theme-color" content="#07100d">
@@ -28,6 +28,7 @@
     <a href="#colecao">Coleção</a>
     <a href="#atelie">Ateliê</a>
     <a href="#compromissos">Compromissos</a>
+    <button type="button" class="texto so-celular" data-apresentar>Modo apresentação</button>
   </nav>
   <div class="barra-acoes">
     <button type="button" class="texto" data-apresentar>Apresentar</button>
@@ -125,7 +126,7 @@
     <div class="col-palco">
       <header class="col-topo">
         <h2 id="t-col" class="entra">Coleção Flora</h2>
-        <p class="entra">Joias autorais inspiradas na flora brasileira, em edições limitadas.</p>
+        <p class="entra">Joias autorais inspiradas na flora brasileira, em edições limitadas.<span class="deslize"> Deslize para o lado.</span></p>
       </header>
       <ul class="vitrine" id="vitrine">
         <li class="peca" style="--tom:#14180c">
@@ -215,21 +216,22 @@
     </ul>
   </section>
 
-  <section id="compromissos" class="compromissos" data-opaco aria-labelledby="t-comp">
-    <h2 id="t-comp" class="entra">Princípios em<br> cada decisão</h2>
-    <p class="abre entra">Ética, integridade, responsabilidade, excelência e respeito às pessoas e ao meio ambiente orientam todas as relações da Marapor. É sobre eles que se apoia o nosso Código de Conduta.</p>
-    <dl>
-      <div class="entra"><dt>Ética</dt><dd>Práticas éticas em toda a cadeia produtiva.</dd></div>
-      <div class="entra"><dt>Integridade</dt><dd>Relações com clientes baseadas em confiança e transparência.</dd></div>
-      <div class="entra"><dt>Responsabilidade</dt><dd>Fornecedores escolhidos por qualidade, procedência e sustentabilidade.</dd></div>
-      <div class="entra"><dt>Excelência</dt><dd>Produtos e serviços compatíveis com os mais altos padrões do setor.</dd></div>
-      <div class="entra"><dt>Respeito às pessoas</dt><dd>Valorização dos profissionais nacionais e das comunidades envolvidas.</dd></div>
-      <div class="entra"><dt>Meio ambiente</dt><dd>Preservação ambiental e uso consciente dos recursos naturais.</dd></div>
-    </dl>
-    <figure class="entra">
-      <img src="img/orquidea.jpg" width="1440" height="960" alt="Broche Orquídea, peça inspirada na flora brasileira" loading="lazy">
-      <figcaption>A sustentabilidade é missão: um futuro próspero e equilibrado começa na origem de cada pedra.</figcaption>
-    </figure>
+  <section id="compromissos" class="compromissos" aria-labelledby="t-comp">
+    <div class="caixa">
+      <header>
+        <h2 id="t-comp" class="entra">Princípios em cada decisão</h2>
+        <p class="entra">Estes valores orientam todas as decisões e relações da Marapor. É sobre eles que se apoia o nosso Código de Conduta.</p>
+      </header>
+      <dl>
+        <div class="entra" style="--cor:#2fc184"><dt>Ética</dt><dd>Práticas éticas em toda a cadeia produtiva.</dd></div>
+        <div class="entra" style="--cor:#bfe6f0"><dt>Integridade</dt><dd>Relações com clientes baseadas em confiança e transparência.</dd></div>
+        <div class="entra" style="--cor:#2ac7d6"><dt>Responsabilidade</dt><dd>Fornecedores escolhidos por qualidade, procedência e sustentabilidade.</dd></div>
+        <div class="entra" style="--cor:#e9b233"><dt>Excelência</dt><dd>Produtos e serviços compatíveis com os mais altos padrões do setor.</dd></div>
+        <div class="entra" style="--cor:#e6487a"><dt>Respeito às pessoas</dt><dd>Valorização dos profissionais nacionais e das comunidades envolvidas.</dd></div>
+        <div class="entra" style="--cor:#9a63e0"><dt>Meio ambiente</dt><dd>Preservação ambiental e uso consciente dos recursos naturais.</dd></div>
+      </dl>
+      <p class="missao entra">A sustentabilidade é missão: um futuro próspero e equilibrado começa na origem de cada pedra.</p>
+    </div>
   </section>
 
   <section id="legado" class="legado" aria-labelledby="t-leg">
@@ -240,22 +242,33 @@
   </section>
 
   <section id="contato" class="contato" aria-labelledby="t-cont">
-    <img class="reserva" src="img/lapidada.jpg" alt="" loading="lazy">
-    <h2 id="t-cont" class="entra">Agende um<br> atendimento</h2>
-    <p class="entra">Conte qual pedra chamou a sua atenção. Recebemos você com hora marcada.</p>
-    <button type="button" class="botao entra" data-abrir="atendimento" aria-haspopup="dialog">Pedir atendimento</button>
+    <div class="caixa">
+      <div class="contato-texto">
+        <h2 id="t-cont" class="entra">Agende um<br> atendimento</h2>
+        <p class="entra">Conte qual pedra chamou a sua atenção. Recebemos você com hora marcada.</p>
+        <button type="button" class="botao entra" data-abrir="atendimento" aria-haspopup="dialog">Pedir atendimento</button>
+      </div>
+      <div class="contato-palco" id="palco-contato">
+        <img class="reserva" src="img/lapidada.jpg" alt="" loading="lazy">
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="rodape" data-opaco>
-  <div class="colunas">
+<footer class="rodape">
+  <div class="caixa rod-grade">
+    <div class="rod-marca">
+      <a class="marca" href="#inicio">Marapor</a>
+      <p>Alta joalheria brasileira desde 1901. De Minas Gerais para o mundo.</p>
+    </div>
     <div><h2>Loja</h2><a href="#colecao">Coleção Flora</a><a href="#atelie">Monte o seu anel</a><button type="button" class="texto" data-abrir="sacola">Sacola</button></div>
     <div><h2>A Marapor</h2><a href="#sobre">A casa</a><a href="#historia">História</a><a href="#compromissos">Compromissos</a></div>
     <div><h2>Atendimento</h2><p>Segunda a sexta, 10h às 18h</p><p>Minas Gerais, Brasil</p></div>
-    <div><h2>Exposição</h2><button type="button" class="texto" data-apresentar>Modo apresentação</button><a href="#inicio">Voltar ao início</a></div>
   </div>
-  <svg class="nome" viewBox="0 0 1000 230" role="img" aria-label="Marapor"><text x="0" y="188" textLength="1000" lengthAdjust="spacingAndGlyphs">Marapor</text></svg>
-  <p class="legal">Marapor é uma empresa fictícia criada para um trabalho acadêmico. Peças, preços e serviços são ilustrativos e nada está à venda. As imagens são renderizações 3D feitas para este projeto.</p>
+  <div class="caixa rod-base">
+    <p>Marapor é uma empresa fictícia criada para um trabalho acadêmico. Peças, preços e serviços são ilustrativos e nada está à venda.</p>
+    <div><button type="button" class="texto" data-apresentar>Modo apresentação</button><a href="#inicio">Voltar ao início</a></div>
+  </div>
 </footer>
 
 <dialog id="sacola" class="gaveta" aria-labelledby="t-sacola">

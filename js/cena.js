@@ -37,7 +37,7 @@
   }
 
   function iniciar(canvas) {
-    const estreito = () => window.innerWidth / window.innerHeight < 0.9;
+    const estreito = () => window.innerWidth < 900 && window.innerWidth / window.innerHeight < 0.9;
     const reduz = window.matchMedia('(prefers-reduced-motion: reduce)');
     const movel = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
     const motor = M.Motor(canvas, { mobile: movel });
@@ -81,7 +81,7 @@
       hx: 0.36, hy: 0.24, hs: 0.43, hrx: 0.2, hrz: -0.4, corte: 0,
       sx: -0.66, sy: 0.02, ss: 0.085,
       fx: 0, fy: 0.26, fs: 0, flor: 0,
-      cx: 0.55, cy: 0, cs: 0, orbita: 0, luz: 1,
+      cx: 0.55, cy: 0, cs: 0, orbita: 0, luz: 1, ancora: 0,
     };
     const baseEstreita = { hx: 0.16, hy: 0.27, hs: 0.5, sx: -0.68, sy: 0.5, ss: 0.1 };
     /* [seção, posição, desktop, celular] — posição: número = progresso dentro da seção presa */
@@ -105,17 +105,23 @@
       ['atelie', 'fim', { cs: 0 }, {}],
       ['cuidado', 'meio', { cx: 0.52, cy: -0.04, cs: 0.34 }, { cx: 0.55, cy: 0.66, cs: 0.12, luz: 0.8 }],
       ['cuidado', 'fim', {}, { cs: 0 }],
-      ['compromissos', 'topo', { cs: 0.3 }, { cs: 0 }],
+      ['compromissos', 'topo', { cs: 0 }, {}],
       ['compromissos', 'fim', { cs: 0, orbita: 0 }, {}],
       ['legado', 0, { orbita: 1, luz: 1 }, { orbita: 1, luz: 1 }],
       ['legado', 1, { orbita: 1 }, {}],
-      ['contato', 'meio', { orbita: 0, hx: 0.52, hy: 0.02, hs: 0.66, hrx: 0.92, hrz: -0.3, corte: 1, luz: 1 }, { hx: 0, hy: 0.52, hs: 0.5, luz: 0.9 }],
+      ['contato', 'meio', { orbita: 0, ancora: 1, hx: 0.5, hy: 0, hs: 0.6, hrx: 0.92, hrz: -0.3, corte: 1, luz: 1 }, { hx: 0, hy: 0.4, hs: 0.4 }],
     ];
 
     let quadros = [];
+    /* altura estável da tela: no celular a barra do navegador aparece e some durante a rolagem */
+    const regua = document.createElement('div');
+    regua.setAttribute('aria-hidden', 'true');
+    regua.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(regua);
+    const alturaTela = () => regua.offsetHeight || window.innerHeight;
     /* encaixa a peça no espaço livre acima do texto, em qualquer formato de tela */
     function ajustar(id, el, q) {
-      const vh = window.innerHeight, vw = window.innerWidth, hh = Math.tan(PI / 12) * 10, hw = hh * vw / vh;
+      const vh = alturaTela(), vw = window.innerWidth, hh = Math.tan(PI / 12) * 10, hw = hh * vw / vh;
       const u = Math.min(hh, hw * 1.35) / hh, topo = 68;
       /* [tamanho, altura, quanto a peça ocupa por unidade de tamanho, desvio do centro] */
       let campo, base_;
@@ -130,18 +136,18 @@
       const s = Math.min(q[campo[0]], livre / (campo[2] * u));
       const meio = 1 - (topo + fim) / vh;
       const o = Object.assign({}, q);
-      if (id === 'inicio' && vh < 500) o.ss = 0;
-      if (id === 'inicio' && vh * (1 - o.hy) / 2 - campo[2] * o.hs * u * vh / 4 < topo) { /* não entra na barra do topo */
-        o.hs = Math.min(o.hs, (fim - topo) * 2 / (campo[2] * u * vh));
-        o.hy = 1 - 2 * (topo / vh + campo[2] * o.hs * u / 4);
-      }
       o[campo[0]] = s;
       /* só desce ou sobe quando precisou encolher; senão respeita o desenho original */
       if (s < q[campo[0]] - 1e-4 || id === 'p-natureza') o[campo[1]] = meio + campo[3] * s * u;
+      if (id === 'inicio') {
+        if (vh < 500) o.ss = 0;
+        /* a pedra não entra na barra do topo */
+        if (vh * (1 - o.hy) / 2 - campo[2] * o.hs * u * vh / 4 < topo) o.hy = 1 - 2 * (topo / vh + campo[2] * o.hs * u / 4);
+      }
       return o;
     }
     function medir() {
-      const vh = window.innerHeight, e = estreito();
+      const vh = alturaTela(), e = estreito();
       let acc = Object.assign({}, base, e ? baseEstreita : {});
       quadros = [];
       for (const [id, pos, d, m] of roteiro) {
@@ -170,15 +176,14 @@
     }
 
     /* ---------- laço ---------- */
-    let atual = null, tAnt = performance.now(), tempo = 0, escala = 1, lentos = 0, medidos = 0, pausado = false;
+    let atual = null, tAnt = performance.now(), tempo = 0, escala = 1, soma = 0, medidos = 0, contador = 0, subidas = 0, metade = false, conferido = false, pausado = false;
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
     window.addEventListener('pointermove', (ev) => { mouse.x = ev.clientX / window.innerWidth * 2 - 1; mouse.y = ev.clientY / window.innerHeight * 2 - 1; }, { passive: true });
-    const opacos = Array.from(document.querySelectorAll('[data-opaco]'));
-    const palco = document.getElementById('palco-anel');
+    const palco = document.getElementById('palco-anel'), palcoFim = document.getElementById('palco-contato');
 
     function tamanho() {
-      const dpr = Math.min(window.devicePixelRatio || 1, movel ? 1.6 : 1.5);
-      motor.resize(canvas.clientWidth * dpr * escala, canvas.clientHeight * dpr * escala);
+      const dpr = Math.min(window.devicePixelRatio || 1, movel ? 1.35 : 1.5);
+      motor.resize(canvas.clientWidth * dpr, canvas.clientHeight * dpr, escala);
     }
 
     const itens = [];
@@ -189,7 +194,12 @@
     function desenhar(e, dt) {
       itens.length = 0;
       const W = canvas.clientWidth, H = canvas.clientHeight;
-      const hh = Math.tan(PI / 12) * 10, hw = hh * W / H, un = Math.min(hh, hw * 1.35);
+      const cheio = Math.tan(PI / 12) * 10, hw = cheio * W / H, wpp = 2 * cheio / H;
+      /* hh: metade da altura sempre visível; topoY: centro dela dentro da tela 3D */
+      const vis = Math.min(1, alturaTela() / H), hh = cheio * vis, topoY = cheio - hh, un = Math.min(hh, hw * 1.35);
+      const alt = (v) => topoY + v * hh;
+      /* posição de um elemento da página, em unidades da cena */
+      const noPalco = (r) => ({ x: (r.left + r.width / 2 - W / 2) * wpp, y: -(r.top + r.height / 2 - H / 2) * wpp });
       const anim = reduz.matches ? 0 : 1, t = tempo * anim;
       const px = mouse.sx * anim, py = mouse.sy * anim;
 
@@ -197,21 +207,27 @@
       if (e.hs > 0.005) {
         const c = Math.round(clamp(e.corte) * 300) / 300;
         if (c !== corteAtual) { corteAtual = c; motor.update(forma, lap.at(c)); }
-        const s = e.hs * un, solto = 1 - 0.75 * suave(c);
+        let s = e.hs * un, x = e.hx * hw, yy = alt(e.hy);
+        const solto = 1 - 0.75 * suave(c);
+        if (e.ancora > 0.001 && palcoFim) { /* no fim, a pedra pousa no espaço do contato e rola junto */
+          const r = palcoFim.getBoundingClientRect(), p = noPalco(r), a = suave(e.ancora);
+          x = lerp(x, p.x, a); yy = lerp(yy, p.y, a);
+          s = lerp(s, Math.min(r.height * 0.56, r.width * 0.44) * wpp, a);
+        }
         const m = M4.chain(
-          M4.t(e.hx * hw, e.hy * hh + Math.sin(t * 0.7) * 0.05, 0),
+          M4.t(x, yy + Math.sin(t * 0.7) * 0.05, 0),
           M4.rz(e.hrz + Math.sin(t * 0.23) * 0.06), M4.rx(e.hrx + py * 0.16 + Math.sin(t * 0.37) * 0.07 * (0.3 + c)),
           M4.ry(0.6 + t * 0.22 * solto + Math.sin(t * 0.31) * 0.35 * c + px * 0.35 + window.scrollY * 0.0006 * solto * anim), M4.s(s));
         const mat = c < 0.999 ? Object.assign({}, P.bruta, { bi: 2 }) : pedraMix(P.bruta, P.verde, 1);
         itens.push({ shape: forma, mat, model: m });
       }
       /* diamante companheiro da abertura */
-      if (e.ss > 0.004) por({ shape: at.forma('redonda') }, M4.chain(M4.t(e.sx * hw + px * 0.1, e.sy * hh + Math.sin(t * 0.9 + 2) * 0.09, -0.4), M4.rz(0.4), M4.rx(1.1 + Math.sin(t * 0.5) * 0.25), M4.ry(t * 0.35), M4.s(e.ss * un)), P.diamante);
+      if (e.ss > 0.004) por({ shape: at.forma('redonda') }, M4.chain(M4.t(e.sx * hw + px * 0.1, alt(e.sy) + Math.sin(t * 0.9 + 2) * 0.09, -0.4), M4.rz(0.4), M4.rx(1.1 + Math.sin(t * 0.5) * 0.25), M4.ry(t * 0.35), M4.s(e.ss * un)), P.diamante);
 
       /* constelação de pedras que se reúne em flor */
       if (e.fs > 0.004) {
         const f = suave(e.flor), s = e.fs * un;
-        const grupo = M4.chain(M4.t(e.fx * hw, e.fy * hh, 0), M4.s(s), M4.ry(px * 0.22 + Math.sin(t * 0.33) * 0.18), M4.rx(py * 0.12));
+        const grupo = M4.chain(M4.t(e.fx * hw, alt(e.fy), 0), M4.s(s), M4.ry(px * 0.22 + Math.sin(t * 0.33) * 0.18), M4.rx(py * 0.12));
         const frente = M4.chain(M4.rz(0.2 + Math.sin(t * 0.21) * 0.07 + (1 - f) * 1.2), M4.rx(1.28));
         const qf = qDeMatriz(frente);
         const aperto = estreito() ? 0.62 : 1;
@@ -243,7 +259,7 @@
 
       /* pingente (atendimento) */
       if (e.cs > 0.004) {
-        const m = M4.chain(M4.t(e.cx * hw, e.cy * hh - e.cs * un * 0.15, 0), M4.rz(Math.sin(t * 0.8) * 0.05), M4.ry(Math.sin(t * 0.45) * 0.5 + px * 0.25), M4.s(e.cs * un));
+        const m = M4.chain(M4.t(e.cx * hw, alt(e.cy) - e.cs * un * 0.15, 0), M4.rz(Math.sin(t * 0.8) * 0.05), M4.ry(Math.sin(t * 0.45) * 0.5 + px * 0.25), M4.s(e.cs * un));
         for (const parte of colar) por(parte, m);
       }
 
@@ -255,7 +271,7 @@
           const f = ['gota', 'redonda', 'oval', 'esmeralda', 'almofada'][i % 5];
           const mat = [P.verde, P.diamante, P.rosa, P.paraiba, P.amarela, P.diamante, P.roxa][i % 7];
           const raio = 1 + (1 - o) * 0.9;
-          const baixa = H < 520;
+          const baixa = H * vis < 520;
           let x = Math.cos(a) * hw * (baixa ? 0.88 : 0.78) * raio, y = Math.sin(a) * hh * (baixa ? 0.86 : 0.7) * raio;
           if (estreito()) { /* no celular as pedras ficam acima e abaixo do texto */
             const lado = i % 2 ? 1 : -1, k = Math.floor(i / 2);
@@ -263,7 +279,7 @@
             y = lado * hh * (0.52 + 0.24 * ((k * 0.618) % 1) + Math.sin(a + k) * 0.03) * raio;
           }
           const s = un * (estreito() ? 0.085 : 0.1) * (1 + 0.45 * Math.sin(i * 2.7)) * o;
-          itens.push({ shape: at.forma(f), mat, model: compor([x, y, Math.sin(a * 2 + i) * 0.5], qEixo(Math.sin(i), 1, Math.cos(i * 3), t * 0.5 + i * 1.7 + window.scrollY * 0.002 * anim), s) });
+          itens.push({ shape: at.forma(f), mat, model: compor([x, y + topoY, Math.sin(a * 2 + i) * 0.5], qEixo(Math.sin(i), 1, Math.cos(i * 3), t * 0.5 + i * 1.7 + window.scrollY * 0.002 * anim), s) });
         }
       }
 
@@ -271,8 +287,7 @@
       if (palco) {
         const r = palco.getBoundingClientRect();
         if (r.bottom > -40 && r.top < H + 40 && r.width > 10) {
-          const wpp = 2 * hh / H;
-          const cx = (r.left + r.width / 2 - W / 2) * wpp, cy = -(r.top + r.height / 2 - H / 2) * wpp;
+          const { x: cx, y: cy } = noPalco(r);
           if (!giro.arrastando) { giro.y += (giro.v + 0.22 * anim) * dt; giro.v *= Math.exp(-dt * 2.5); }
           giro.troca *= Math.exp(-dt * 4);
           const s = Math.min(r.height * wpp / 3.55, r.width * wpp / 2.7) * (1 - giro.troca * 0.12);
@@ -286,26 +301,40 @@
       }
     }
 
+    function desistir(motivo) { /* troca a cena pelas imagens, sem deixar a tela vazia */
+      pausado = true; document.documentElement.classList.add('sem-3d'); console.warn('3D desligado:', motivo);
+    }
     function quadro(agora) {
+      if (pausado) return;
       requestAnimationFrame(quadro);
-      const dt = Math.min(0.05, (agora - tAnt) / 1000), bruto = agora - tAnt; tAnt = agora;
-      if (pausado || document.hidden) return;
-      tempo += dt;
-      const y = window.scrollY, H = window.innerHeight;
-      /* se uma seção clara cobre a tela inteira, não há o que desenhar */
-      if (opacos.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 0 && r.bottom >= H; })) { atual = null; return; }
+      const bruto = agora - tAnt;
+      if (document.hidden || document.documentElement.classList.contains('travado')) { tAnt = agora; return; }
+      contador++;
+      if (metade && contador % 2) return; /* aparelho lento: um quadro sim, um não, para a rolagem ficar livre */
+      const dt = Math.min(0.05, bruto / 1000); tAnt = agora; tempo += dt;
+      const y = window.scrollY, H = alturaTela();
       const a = alvo(y);
       if (!atual || reduz.matches) atual = Object.assign({}, a);
       else { const k = 1 - Math.exp(-dt * 9); for (const n in a) atual[n] += (a[n] - atual[n]) * k; }
       mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 3); mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 3);
-      /* resolução adaptável para aparelhos mais fracos */
-      if (medidos < 400 && bruto < 200) {
-        medidos++; if (bruto > 28) lentos++;
-        if (medidos % 60 === 0) { if (lentos > 30 && escala > 0.55) { escala *= 0.8; } lentos = 0; }
+      /* resolução adaptável: abaixo de uns 26 quadros por segundo, reduz o peso */
+      /* os primeiros segundos (carregamento) não contam */
+      if (!metade && tempo > 2.5 && bruto < 400) {
+        soma += bruto; medidos++;
+        if (medidos === 30) {
+          const media = soma / medidos; soma = 0; medidos = 0;
+          if (media > 38) { if (escala > 0.5) escala = Math.max(0.5, escala * 0.78); else if (media > 55) metade = true; }
+          else if (media < 21 && escala < 1 && subidas < 3) { escala = Math.min(1, escala * 1.2); subidas++; }
+        }
       }
-      tamanho();
-      desenhar(atual, dt);
-      motor.render({ items: itens, time: reduz.matches ? 0 : tempo, scroll: y / H * 0.35, dim: atual.luz, spin: reduz.matches ? 0 : Math.sin(tempo * 0.17) * 0.35 + mouse.sx * 0.45 + y * 0.00018 });
+      try {
+        tamanho();
+        desenhar(atual, dt);
+        /* no celular, telas só com poeira de luz não precisam de todos os quadros */
+        if (movel && !itens.length && contador % 3) return;
+        motor.render({ items: itens, time: reduz.matches ? 0 : tempo, scroll: y / H * 0.35, dim: atual.luz, spin: reduz.matches ? 0 : Math.sin(tempo * 0.17) * 0.35 + mouse.sx * 0.45 + y * 0.00018 });
+        if (!conferido && itens.length) { conferido = true; const erro = motor.gl.getError(); if (erro) desistir('erro WebGL ' + erro); }
+      } catch (erro) { desistir(erro.message); }
     }
 
     medir(); tamanho();
@@ -323,7 +352,7 @@
         mover(dx, dy) { giro.y += dx * 0.011; giro.x = clamp(giro.x + dy * 0.006, -0.15, 1.25); giro.v = dx * 0.35; },
         soltar() { giro.arrastando = false; },
       },
-      estado: () => ({ atual, escala, itens: itens.length, quadros: quadros.length }),
+      estado: () => ({ atual, escala, metade, itens: itens.length, quadros: quadros.length }),
     };
   }
 

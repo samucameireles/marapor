@@ -50,8 +50,6 @@
     const y = window.scrollY;
     const solta = presas.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 0 && r.bottom > window.innerHeight * 0.6; });
     barraTopo.classList.toggle('cheia', y > 40 && !solta);
-    const comp = $('#compromissos').getBoundingClientRect();
-    barraTopo.classList.toggle('clara', comp.top <= 34 && comp.bottom > 34);
   }
   let pedido = false;
   window.addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; aoRolar(); }); } }, { passive: true });

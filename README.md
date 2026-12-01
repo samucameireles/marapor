@@ -12,7 +12,7 @@ A internet só é usada para carregar a fonte (Erode, do Fontshare). Sem interne
 
 ## Para apresentar
 
-Clique em **Apresentar** (no topo, ou "Modo apresentação" no rodapé): a página rola sozinha, do começo ao fim, e recomeça. Qualquer toque, clique ou tecla interrompe.
+Clique em **Apresentar** no topo (no celular, "Modo apresentação" dentro do Menu): a página rola sozinha, do começo ao fim, e recomeça. Qualquer toque, clique ou tecla interrompe.
 
 ## O que a página tem
 

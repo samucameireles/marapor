@@ -210,7 +210,7 @@
       return { p, u };
     }
     const prog = {
-      env: program(FS_QUAD, FS_ENV), gem: program(VS_GEM, FS_GEM(mobile ? 4 : 6)), metal: program(VS_METAL, FS_METAL),
+      env: program(FS_QUAD, FS_ENV), gem: program(VS_GEM, FS_GEM(mobile ? 3 : 6)), metal: program(VS_METAL, FS_METAL),
       dust: program(VS_DUST, FS_DUST), bright: program(FS_QUAD, FS_BRIGHT), blur: program(FS_QUAD, FS_BLUR), comp: program(FS_QUAD, FS_COMP),
     };
 
@@ -266,15 +266,20 @@
 
     /* alvos */
     let W = 0, H = 0, msFb, msColor, msDepth, scene, sceneFb, levels = [];
-    const samples = Math.min(mobile ? 2 : 4, gl.getParameter(gl.MAX_SAMPLES));
+    let samples = Math.min(mobile ? 2 : 4, gl.getParameter(gl.MAX_SAMPLES));
     function target(w, h) {
       const t = texture(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, gl.LINEAR), f = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('Alvo de desenho não suportado');
       return { t, f, w, h };
     }
-    function resize(w, h) {
-      w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h));
-      if (w === W && h === H) return; W = w; H = h; canvas.width = w; canvas.height = h;
+    /* cw, ch: tamanho da tela de desenho (só muda se a janela mudar);
+       escala: resolução interna da cena, que pode cair em aparelhos fracos sem mexer na tela */
+    function resize(cw, ch, escala = 1) {
+      cw = Math.max(2, Math.round(cw)); ch = Math.max(2, Math.round(ch));
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      const w = Math.max(2, Math.round(cw * escala)), h = Math.max(2, Math.round(ch * escala));
+      if (w === W && h === H) return; W = w; H = h;
       if (msFb) { gl.deleteFramebuffer(msFb); gl.deleteRenderbuffer(msColor); gl.deleteRenderbuffer(msDepth); gl.deleteFramebuffer(sceneFb); gl.deleteTexture(scene); levels.forEach((l) => l.forEach((x) => { gl.deleteFramebuffer(x.f); gl.deleteTexture(x.t); })); }
       msFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, msFb);
       msColor = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, msColor);
@@ -283,6 +288,12 @@
       msDepth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, msDepth);
       gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, w, h);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, msDepth);
+      if (samples && gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        /* alguns celulares não suavizam bordas neste formato: segue sem suavização */
+        samples = 0; gl.getError();
+        gl.bindRenderbuffer(gl.RENDERBUFFER, msColor); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA16F, w, h);
+        gl.bindRenderbuffer(gl.RENDERBUFFER, msDepth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+      }
       const s = target(w, h); scene = s.t; sceneFb = s.f;
       levels = [4, 10].map((k) => { const lw = Math.max(2, w >> (k === 4 ? 2 : 3)), lh = Math.max(2, h >> (k === 4 ? 2 : 3)); return [target(lw, lh), target(lw, lh)]; });
     }
@@ -342,7 +353,7 @@
         quad(prog.blur, b.t, a.f, a.w, a.h, (u) => gl.uniform2f(u.uDir, 0, 1.3 / a.h));
         src = a.t; sw = a.w; sh = a.h;
       });
-      const c = prog.comp; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(c.p);
+      const c = prog.comp; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(c.p);
       [[scene, 'uScene'], [levels[0][0].t, 'uB1'], [levels[1][0].t, 'uB2']].forEach(([t, name], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(c.u[name], i); });
       gl.uniform3fv(c.u.uBg, bg); gl.uniform1f(c.u.uDim, dim); gl.uniform1f(c.u.uBloom, bloom); gl.uniform1f(c.u.uAlphaOut, opts.alpha ? 1 : 0);
       gl.uniform2f(c.u.uTexel, 1 / W, 1 / H);
