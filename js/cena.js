@@ -131,6 +131,10 @@
       const meio = 1 - (topo + fim) / vh;
       const o = Object.assign({}, q);
       if (id === 'inicio' && vh < 500) o.ss = 0;
+      if (id === 'inicio' && vh * (1 - o.hy) / 2 - campo[2] * o.hs * u * vh / 4 < topo) { /* não entra na barra do topo */
+        o.hs = Math.min(o.hs, (fim - topo) * 2 / (campo[2] * u * vh));
+        o.hy = 1 - 2 * (topo / vh + campo[2] * o.hs * u / 4);
+      }
       o[campo[0]] = s;
       /* só desce ou sobe quando precisou encolher; senão respeita o desenho original */
       if (s < q[campo[0]] - 1e-4 || id === 'p-natureza') o[campo[1]] = meio + campo[3] * s * u;
